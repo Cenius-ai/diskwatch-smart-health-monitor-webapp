@@ -1,0 +1,20 @@
+.{
+    .name = "diskwatch",
+    .version = "0.1.0",
+    .minimum_zig_version = "0.13.0",
+    .dependencies = .{},
+    .paths = .{
+        "build.zig",
+        "build.zig.zon",
+        "assets_manifest.zig",
+        "src",
+        "public",
+        "scripts",
+        "README.md",
+        "INSTALL.md",
+        "LICENSE",
+        "install.sh",
+        "start.sh",
+        ".env.example",
+    },
+}
