@@ -1,0 +1,16 @@
+# build output
+zig-out/
+.zig-cache/
+zig-cache/
+
+# runtime state (regenerate with ./zig-out/bin/diskwatch --seed)
+data/db.json
+data/db.json.tmp
+
+# local configuration
+.env
+.env.local
+
+# editor / OS noise
+.DS_Store
+*.swp
