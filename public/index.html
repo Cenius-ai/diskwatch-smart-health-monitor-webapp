@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Overview · Diskwatch SMART Health Monitor</title>
+  <meta name="description" content="SMART health verdicts, temperatures and capacity for every drive in this box.">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body class="page-overview">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/"><span class="brand-prompt" aria-hidden="true">&gt;</span>diskwatch<span class="brand-caret" aria-hidden="true">_</span></a>
+      <span class="brand-sub brand-sub--full">Diskwatch SMART Health Monitor</span>
+      <nav class="nav" aria-label="Main">
+        <a href="/" aria-current="page">Overview</a>
+      </nav>
+      <div class="topbar-user">
+        <span class="who"><span class="who-label">signed in</span><span id="nav-email">—</span></span>
+        <button class="btn btn-ghost" type="button" id="signout">Sign out</button>
+      </div>
+    </div>
+    <div class="keyline" aria-hidden="true"></div>
+  </header>
+
+  <main id="main" class="shell">
+    <div class="page-head">
+      <div>
+        <p class="eyebrow">── fleet overview</p>
+        <h1 class="page-title">Drive health</h1>
+        <p class="page-sub">SMART verdicts recomputed on every read. <span id="as-of" class="muted"></span></p>
+      </div>
+      <div class="page-actions">
+        <button class="btn btn-accent" type="button" id="add-drive-btn">+ Add drive</button>
+      </div>
+    </div>
+
+    <section class="kpi-strip" id="kpi-strip" aria-label="Verdict summary"></section>
+
+    <div class="split">
+      <section class="panel" aria-labelledby="drives-heading">
+        <header class="panel-head">
+          <h2 id="drives-heading">Drives</h2>
+          <span class="panel-meta" id="drives-meta">loading…</span>
+        </header>
+        <div id="drives-error" class="banner banner--error" role="alert" hidden></div>
+        <div id="drive-grid" class="drive-grid"></div>
+      </section>
+
+      <aside class="panel" aria-labelledby="attention-heading">
+        <header class="panel-head">
+          <h2 id="attention-heading">Needs attention</h2>
+          <span class="panel-meta" id="attention-meta"></span>
+        </header>
+        <ul id="attention-list" class="attention-list"></ul>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="page-foot">
+    <span>Diskwatch SMART Health Monitor</span>
+    <span aria-hidden="true">·</span>
+    <span>single binary, no cloud, no telemetry</span>
+  </footer>
+
+  <dialog id="add-drive-dialog" class="dialog" aria-labelledby="add-drive-title">
+    <form id="add-drive-form" novalidate>
+      <header class="dialog-head">
+        <h2 id="add-drive-title">Add a drive</h2>
+        <p class="dialog-sub">Creates the standard 9-attribute SMART template and records the current temperature as the first sample.</p>
+      </header>
+
+      <div id="add-drive-error" class="banner banner--error" role="alert" hidden></div>
+
+      <div class="field-grid">
+        <div class="field field--wide">
+          <label for="d-label">Label</label>
+          <input id="d-label" name="label" type="text" maxlength="80" autocomplete="off" placeholder="Tank — Parity 2">
+          <p class="field-error" data-error-for="label" hidden></p>
+        </div>
+        <div class="field">
+          <label for="d-model">Model</label>
+          <input id="d-model" name="model" type="text" maxlength="80" autocomplete="off" placeholder="WDC WD40EFRX-68N32N0">
+          <p class="field-error" data-error-for="model" hidden></p>
+        </div>
+        <div class="field">
+          <label for="d-serial">Serial</label>
+          <input id="d-serial" name="serial" type="text" maxlength="64" autocomplete="off" spellcheck="false" placeholder="WD-WCC7K4PN9L2T">
+          <p class="field-error" data-error-for="serial" hidden></p>
+        </div>
+        <div class="field">
+          <label for="d-device">Device path</label>
+          <input id="d-device" name="device_path" type="text" maxlength="120" autocomplete="off" spellcheck="false" placeholder="/dev/sdd">
+          <p class="field-error" data-error-for="device_path" hidden></p>
+        </div>
+        <div class="field">
+          <label for="d-capacity">Capacity (GB)</label>
+          <input id="d-capacity" name="capacity_gb" type="number" min="0" max="100000" step="1" inputmode="numeric" value="4000">
+          <p class="field-hint">Display only — shown on the drive card.</p>
+          <p class="field-error" data-error-for="capacity_gb" hidden></p>
+        </div>
+        <div class="field">
+          <label for="d-temperature">Current temperature (°C)</label>
+          <input id="d-temperature" name="temperature" type="number" min="0" max="100" step="1" inputmode="numeric" value="40">
+          <p class="field-error" data-error-for="temperature" hidden></p>
+        </div>
+      </div>
+
+      <footer class="dialog-actions">
+        <button type="button" class="btn btn-ghost" data-close-dialog>Cancel</button>
+        <button type="submit" class="btn btn-accent" id="add-drive-submit">Add drive</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <script src="/static/util.js"></script>
+  <script src="/static/overview.js"></script>
+</body>
+</html>

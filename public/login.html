@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in · Diskwatch SMART Health Monitor</title>
+  <meta name="description" content="Diskwatch SMART Health Monitor — sign in to watch the SMART health of your drives.">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body class="page-login">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <span class="brand"><span class="brand-prompt" aria-hidden="true">&gt;</span>diskwatch<span class="brand-caret" aria-hidden="true">_</span></span>
+      <span class="brand-sub brand-sub--full">Diskwatch SMART Health Monitor</span>
+    </div>
+    <div class="keyline" aria-hidden="true"></div>
+  </header>
+
+  <main id="main" class="login-wrap">
+    <section class="panel login-card" aria-labelledby="login-heading">
+      <p class="eyebrow">── admin access</p>
+      <h1 id="login-heading" class="login-title">Sign in</h1>
+      <p class="login-lede">One admin account guards this Diskwatch instance. Sessions last 7 days.</p>
+
+      <div id="login-error" class="banner banner--error" role="alert" hidden></div>
+
+      <form id="login-form" novalidate>
+        <div class="field">
+          <label for="email">Email or username</label>
+          <input id="email" name="email" type="email" autocomplete="username" inputmode="email"
+                 spellcheck="false" autocapitalize="off" required aria-describedby="email-error">
+          <p class="field-error" id="email-error" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="password">Password</label>
+          <div class="password-wrap">
+            <input id="password" name="password" type="password" autocomplete="current-password" required
+                   aria-describedby="password-error">
+            <button type="button" class="btn btn-ghost password-toggle" id="toggle-password"
+                    aria-pressed="false" aria-controls="password">Show</button>
+          </div>
+          <p class="field-error" id="password-error" hidden></p>
+        </div>
+
+        <button class="btn btn-primary btn-block" type="submit" id="login-submit">Sign in</button>
+      </form>
+
+      <div class="demo-hint">
+        <p class="demo-hint-label">Demo access</p>
+        <p class="demo-hint-value">Demo: <code>cenius@cenius.ai</code> / <code>cenius</code></p>
+        <button type="button" class="btn btn-accent btn-block" id="demo-fill">Use demo credentials</button>
+      </div>
+    </section>
+
+    <p class="login-foot">Runs entirely on this box · no telemetry · state in <code>data/db.json</code></p>
+  </main>
+
+  <script src="/static/util.js"></script>
+  <script src="/static/login.js"></script>
+</body>
+</html>

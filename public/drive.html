@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Drive · Diskwatch SMART Health Monitor</title>
+  <meta name="description" content="SMART attributes, temperature history and health verdict for one drive.">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body class="page-drive">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/"><span class="brand-prompt" aria-hidden="true">&gt;</span>diskwatch<span class="brand-caret" aria-hidden="true">_</span></a>
+      <span class="brand-sub brand-sub--full">Diskwatch SMART Health Monitor</span>
+      <nav class="nav" aria-label="Main">
+        <a href="/">Overview</a>
+      </nav>
+      <div class="topbar-user">
+        <span class="who"><span class="who-label">signed in</span><span id="nav-email">—</span></span>
+        <button class="btn btn-ghost" type="button" id="signout">Sign out</button>
+      </div>
+    </div>
+    <div class="keyline" aria-hidden="true"></div>
+  </header>
+
+  <main id="main" class="shell">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="/">← Overview</a>
+      <span class="crumb-sep" aria-hidden="true">/</span>
+      <span id="crumb-label">Drive</span>
+    </nav>
+
+    <div id="drive-error" class="banner banner--error" role="alert" hidden></div>
+
+    <section id="drive-missing" class="panel" hidden aria-labelledby="missing-heading">
+      <div class="empty-state">
+        <p class="empty-mark" aria-hidden="true">┌─ 404 ─┐</p>
+        <h1 id="missing-heading" class="empty-title">Drive not found</h1>
+        <p>This drive was deleted, or the id in the URL never existed.</p>
+        <a class="btn btn-primary" href="/">Back to the overview</a>
+      </div>
+    </section>
+
+    <div id="drive-body">
+      <section id="verdict-banner" class="verdict-banner" aria-live="polite" aria-labelledby="verdict-title">
+        <div class="verdict-head">
+          <h1 class="verdict-title" id="verdict-title">Loading drive…</h1>
+          <span class="verdict-tag verdict--passed" id="verdict-tag" hidden>passed</span>
+        </div>
+        <p class="verdict-sub" id="verdict-sub">Fetching the latest SMART table.</p>
+        <ul class="reason-list" id="reason-list"></ul>
+      </section>
+
+      <div class="detail-grid">
+        <section class="panel chart-panel" aria-labelledby="chart-heading">
+          <header class="panel-head">
+            <h2 id="chart-heading">Temperature</h2>
+            <div class="seg" role="group" aria-label="Temperature window">
+              <button type="button" class="seg-btn" data-window="24h" aria-pressed="true">24h</button>
+              <button type="button" class="seg-btn" data-window="7d" aria-pressed="false">7d</button>
+              <button type="button" class="seg-btn" data-window="14d" aria-pressed="false">14d</button>
+            </div>
+          </header>
+
+          <dl class="chart-readout">
+            <div><dt>current</dt><dd id="temp-current">–</dd></div>
+            <div><dt>min</dt><dd id="temp-min">–</dd></div>
+            <div><dt>max</dt><dd id="temp-max">–</dd></div>
+            <div><dt>samples</dt><dd id="temp-count">–</dd></div>
+          </dl>
+
+          <div class="chart-host" id="chart-host"></div>
+          <p class="chart-status" id="chart-status" role="status"></p>
+        </section>
+
+        <aside class="panel" aria-labelledby="identity-heading">
+          <header class="panel-head">
+            <h2 id="identity-heading">Identity</h2>
+          </header>
+
+          <dl class="facts" id="identity-facts"></dl>
+
+          <div class="page-actions">
+            <button type="button" class="btn" id="edit-toggle" aria-expanded="false" aria-controls="edit-form">Edit</button>
+            <button type="button" class="btn btn-danger" id="delete-open">Delete</button>
+          </div>
+
+          <form id="edit-form" novalidate hidden>
+            <div class="field">
+              <label for="e-label">Label</label>
+              <input id="e-label" name="label" type="text" maxlength="80" autocomplete="off">
+              <p class="field-error" data-error-for="label" hidden></p>
+            </div>
+            <div class="field">
+              <label for="e-model">Model</label>
+              <input id="e-model" name="model" type="text" maxlength="80" autocomplete="off">
+              <p class="field-error" data-error-for="model" hidden></p>
+            </div>
+            <div class="field">
+              <label for="e-serial">Serial</label>
+              <input id="e-serial" name="serial" type="text" maxlength="64" autocomplete="off" spellcheck="false">
+              <p class="field-error" data-error-for="serial" hidden></p>
+            </div>
+            <div class="field">
+              <label for="e-device">Device path</label>
+              <input id="e-device" name="device_path" type="text" maxlength="120" autocomplete="off" spellcheck="false">
+              <p class="field-error" data-error-for="device_path" hidden></p>
+            </div>
+            <div class="dialog-actions">
+              <button type="button" class="btn btn-ghost" id="edit-cancel">Cancel</button>
+              <button type="submit" class="btn btn-primary" id="edit-save">Save changes</button>
+            </div>
+          </form>
+        </aside>
+      </div>
+
+      <section class="panel" aria-labelledby="smart-heading">
+        <header class="panel-head">
+          <h2 id="smart-heading">SMART attributes</h2>
+          <span class="panel-meta">Click a threshold to tune it · Enter saves · Esc cancels</span>
+        </header>
+        <div class="table-wrap">
+          <table class="smart-table" id="smart-table">
+            <caption class="visually-hidden">SMART attributes for this drive, ordered by attribute ID</caption>
+            <thead>
+              <tr>
+                <th scope="col">ID</th>
+                <th scope="col">Attribute</th>
+                <th scope="col">Type</th>
+                <th scope="col" class="num">Value</th>
+                <th scope="col" class="num">Worst</th>
+                <th scope="col" class="num">Threshold</th>
+                <th scope="col" class="num">Raw</th>
+                <th scope="col">Verdict</th>
+              </tr>
+            </thead>
+            <tbody id="smart-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="page-foot">
+    <span>Diskwatch SMART Health Monitor</span>
+    <span aria-hidden="true">·</span>
+    <span>verdicts recompute from the SMART table on every read</span>
+  </footer>
+
+  <dialog id="delete-dialog" class="dialog" aria-labelledby="delete-title">
+    <header class="dialog-head">
+      <h2 id="delete-title">Delete this drive?</h2>
+      <p class="dialog-sub" id="delete-sub">Its SMART attributes and every temperature sample are removed as well. This cannot be undone.</p>
+    </header>
+    <footer class="dialog-actions">
+      <button type="button" class="btn btn-ghost" data-close-dialog>Cancel</button>
+      <button type="button" class="btn btn-danger" id="delete-confirm">Delete drive</button>
+    </footer>
+  </dialog>
+
+  <script src="/static/util.js"></script>
+  <script src="/static/chart.js"></script>
+  <script src="/static/drive.js"></script>
+</body>
+</html>

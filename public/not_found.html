@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Not found · Diskwatch SMART Health Monitor</title>
+  <meta name="color-scheme" content="light">
+  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body class="page-notfound">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/"><span class="brand-prompt" aria-hidden="true">&gt;</span>diskwatch<span class="brand-caret" aria-hidden="true">_</span></a>
+      <span class="brand-sub brand-sub--full">Diskwatch SMART Health Monitor</span>
+      <nav class="nav" aria-label="Main">
+        <a href="/">Overview</a>
+      </nav>
+      <div class="topbar-user">
+        <span class="who"><span class="who-label">signed in</span><span id="nav-email">—</span></span>
+        <button class="btn btn-ghost" type="button" id="signout">Sign out</button>
+      </div>
+    </div>
+    <div class="keyline" aria-hidden="true"></div>
+  </header>
+
+  <main id="main" class="shell">
+    <section class="panel">
+      <div class="empty-state">
+        <p class="empty-mark" aria-hidden="true">┌─ 404 ─┐</p>
+        <h1 class="page-title">No such page</h1>
+        <p>That URL is not part of Diskwatch. The overview lists every drive this instance watches.</p>
+        <a class="btn btn-primary" href="/">Back to the overview</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="page-foot">
+    <span>Diskwatch SMART Health Monitor</span>
+    <span aria-hidden="true">·</span>
+    <span>single binary, no cloud, no telemetry</span>
+  </footer>
+
+  <script src="/static/util.js"></script>
+  <script src="/static/shell.js"></script>
+</body>
+</html>

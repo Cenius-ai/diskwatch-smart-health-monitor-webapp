@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Diskwatch">
+  <rect width="32" height="32" rx="6" fill="#132030"/>
+  <circle cx="16" cy="16" r="9" fill="none" stroke="#bd9121" stroke-width="2"/>
+  <circle cx="16" cy="16" r="2.6" fill="#bd9121"/>
+  <path d="M16 7v3.4M16 21.6V25M7 16h3.4M21.6 16H25" stroke="#f5fbff" stroke-width="1.6" stroke-linecap="round"/>
+</svg>
