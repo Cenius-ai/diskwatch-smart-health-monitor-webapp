@@ -86,7 +86,7 @@ _Full guide: [`USAGE.md`](USAGE.md)_
 
 ## Architecture
 
-Folder layout: `data/`, `public/`, `scripts/`, `src/`, `zig-out/`. One command (`./install.sh`) covers dependency setup and demo-data seeding. Built in Full-stack app (53 files). Installation walkthrough: [`INSTALL.md`](INSTALL.md).
+Folder layout: `data/`, `public/`, `scripts/`, `src/`, `zig-out/`. One command (`./install.sh`) covers dependency setup and demo-data seeding. Built in Full-stack app (41 files). Installation walkthrough: [`INSTALL.md`](INSTALL.md).
 
 ## FAQ
 
